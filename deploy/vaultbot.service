@@ -1,0 +1,15 @@
+[Unit]
+Description=VaultGC Manager Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vaultbot
+WorkingDirectory=/opt/vaultbot/app
+EnvironmentFile=/opt/vaultbot/app/.env
+ExecStart=/opt/vaultbot/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
